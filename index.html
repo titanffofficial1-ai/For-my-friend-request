@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Pratha ✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Sacramento&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ff758f;
+            --primary-hover: #ff4d6d;
+            --accent: #ffb3c1;
+            --bg-gradient: linear-gradient(45deg, #ffdee9 0%, #b5fffc 100%);
+            --card-bg: rgba(255, 255, 255, 0.82);
+            --text-main: #4a5568;
+            --text-muted: #718096;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            color: var(--text-main);
+            position: relative;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* High-End Glassmorphism Containers */
+        .container {
+            width: 90%;
+            max-width: 480px;
+            min-height: 440px;
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 32px;
+            padding: 45px 35px;
+            box-shadow: 0 20px 60px rgba(255, 117, 143, 0.18), 
+                        inset 0 0 0 2px rgba(255, 255, 255, 0.6);
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            z-index: 10;
+            transform: translateY(30px) scale(0.96);
+            opacity: 0;
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .container.active {
+            display: flex;
+            transform: translateY(0) scale(1);
+            opacity: 1;
+        }
+
+        /* Typography */
+        h1 {
+            font-size: 2.4rem;
+            color: #ff4d6d;
+            margin-bottom: 15px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .cursive {
+            font-family: 'Sacramento', cursive;
+            font-size: 3.5rem;
+            color: #ff4d6d;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            line-height: 1.6;
+            color: var(--text-main);
+        }
+
+        /* Ultra-Premium Buttons */
+        .btn {
+            background: linear-gradient(135deg, var(--primary) 0%, #ff4d6d 100%);
+            color: white;
+            border: none;
+            padding: 14px 36px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 8px 20px rgba(255, 117, 143, 0.35);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 26px rgba(255, 117, 143, 0.45);
+        }
+
+        .btn:active {
+            transform: translateY(-1px);
+        }
+
+        /* Quiz Layout Grid styling */
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            width: 100%;
+        }
+
+        .quiz-btn {
+            background: rgba(255, 255, 255, 0.7);
+            color: var(--text-main);
+            border: 1px solid rgba(255, 117, 143, 0.2);
+            padding: 14px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02);
+        }
+
+        .quiz-btn:hover {
+            border-color: var(--primary);
+            background: linear-gradient(135deg, #fff0f3 0%, #ffe5ec 100%);
+            transform: translateX(5px);
+            color: #ff4d6d;
+        }
+
+        /* Interactive Card Flip Memory Segment */
+        .memory-card {
+            width: 100%;
+            height: 160px;
+            perspective: 1000px;
+            margin-bottom: 30px;
+            cursor: pointer;
+        }
+
+        .memory-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+
+        .memory-card.flipped .memory-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .memory-front, .memory-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .memory-front {
+            background: linear-gradient(135deg, #fff5f7 0%, #ffe5ec 100%);
+            border: 2px dashed var(--accent);
+            color: #ff4d6d;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .memory-back {
+            background: white;
+            color: var(--text-main);
+            transform: rotateY(180deg);
+            border: 1px solid rgba(0,0,0,0.05);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+        }
+
+        /* Advanced Game Arena Sandbox */
+        #game-area {
+            width: 100%;
+            height: 240px;
+            background: rgba(255, 255, 255, 0.45);
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            border: 2px dashed #ffc2d1;
+            margin-bottom: 25px;
+            box-shadow: inset 0 4px 12px rgba(255, 117, 143, 0.05);
+        }
+
+        .balloon {
+            position: absolute;
+            width: 44px;
+            height: 54px;
+            border-radius: 50% 50% 50% 50% / 42% 42% 58% 58%;
+            cursor: pointer;
+            animation: riseUp 3.2s linear forwards;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            user-select: none;
+            box-shadow: inset -4px -6px 12px rgba(0,0,0,0.12);
+        }
+
+        .balloon::after {
+            content: "🎈";
+            position: absolute;
+            bottom: -8px;
+            font-size: 10px;
+            opacity: 0.7;
+        }
+
+        @keyframes riseUp {
+            0% { transform: translateY(250px) scale(0.9); }
+            100% { transform: translateY(-70px) scale(1); }
+        }
+
+        .pop-effect {
+            position: absolute;
+            animation: popExplode 0.25s ease-out forwards;
+            font-size: 1.8rem;
+            pointer-events: none;
+        }
+
+        @keyframes popExplode {
+            0% { transform: scale(0.8); opacity: 1; }
+            100% { transform: scale(2.2); opacity: 0; }
+        }
+
+        /* Ambient Dynamic Floating Particle Elements */
+        .bg-sparkle {
+            position: absolute;
+            color: rgba(255, 117, 143, 0.25);
+            pointer-events: none;
+            user-select: none;
+            z-index: 1;
+            animation: floatSparkle 8s linear infinite;
+        }
+
+        @keyframes floatSparkle {
+            0% { transform: translateY(105vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Footer Credits Styling */
+        footer {
+            position: fixed;
+            bottom: 15px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #ff4d6d;
+            text-shadow: 0 2px 8px rgba(255,255,255,0.9);
+            z-index: 100;
+            letter-spacing: 0.5px;
+            animation: pulse 2.5s infinite ease-in-out;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.9; }
+            50% { transform: scale(1.05); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Ambient Ambient Particle Generator Engine -->
+    <script>
+        const symbols = ['✨', '🌸', '💖', '☁️', '🌸', '✨'];
+        for (let i = 0; i < 15; i++) {
+            let sparkle = document.createElement('div');
+            sparkle.classList.add('bg-sparkle');
+            sparkle.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+            sparkle.style.left = Math.random() * 100 + 'vw';
+            sparkle.style.fontSize = Math.random() * 1.5 + 1 + 'rem';
+            sparkle.style.animationDelay = Math.random() * 6 + 's';
+            sparkle.style.animationDuration = Math.random() * 5 + 7 + 's';
+            document.body.appendChild(sparkle);
+        }
+    </script>
+
+    <!-- Page 1: Premium Welcomer Hub Screen -->
+    <div id="page-home" class="container active">
+        <span class="cursive">Hey Pratha...</span>
+        <h1>Welcome! ✨</h1>
+        <p>I crafted this little interactive space entirely for you. It's filled with surprises, a mini-game, and a special riddle waiting at the end. Ready to step inside?</p>
+        <button class="btn" onclick="switchPage('quiz')">Step Inside 🚀</button>
+    </div>
+
+    <!-- Page 2: Secure Survey Data Card Interface -->
+    <div id="page-quiz" class="container">
+        <h1>How much do you like me? 🙃</h1>
+        <p id="quiz-instruction">Take your time and pick honestly!</p>
+        <div class="options-grid" id="quiz-options">
+            <button class="quiz-btn" onclick="submitQuiz('0%')">0% — Ouch! 😢</button>
+            <button class="quiz-btn" onclick="submitQuiz('25%')">25% — Getting there! 🤔</button>
+            <button class="quiz-btn" onclick="submitQuiz('50%')">50% — Oooo thank you cute girl! 😊</button>
+            <button class="quiz-btn" onclick="submitQuiz('75%')">75% — Pretty sweet! 🥰</button>
+            <button class="quiz-btn" onclick="submitQuiz('100%')">100% — Like i do🤪! ❤️</button>
+        </div>
+        <div id="quiz-result" style="display:none;">
+            <h2 style="color: var(--primary); font-size: 1.5rem; margin-bottom: 25px; font-weight:700;">Your answer has been locked into the system! ✨</h2>
+            <button class="btn" onclick="switchPage('memory')">Continue the Journey 🌸</button>
+        </div>
+    </div>
+
+    <!-- Page 3: New Added Value Interactive Segment (Memory Tab Card) -->
+    <div id="page-memory" class="container">
+        <h1>A Quick Question... 💭</h1>
+        <p>Before the arcade room unlocks, click the card below to reveal a secret note written for you.</p>
+        
+        <div class="memory-card" onclick="flipCard(this)">
+            <div class="memory-card-inner">
+                <div class="memory-front">
+                    <span>Tap to reveal secret message ✉️</span>
+                </div>
+                <div class="memory-back">
+                    <p style="margin: 0; font-size: 1.1rem; font-weight: 600; color: #ff4d6d; line-height: 1.4;">
+                        "Timi sanga bolyo vane mero din aafai ramro hunxa😌✨"
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <button class="btn" id="memory-next-btn" style="display:none;" onclick="switchPage('game')">Let's Play! 🎮</button>
+    </div>
+
+    <!-- Page 4: Refined Mini Balloon Arcade Module Room -->
+    <div id="page-game" class="container">
+        <h1>Arcade Popper 🎈</h1>
+        <p>Pop exactly <span style="color:#ff4d6d; font-weight:700;">3 floating balloons</span> to unlock the final window!</p>
+        <h3 style="margin-bottom:20px; font-weight: 600;">Balloons Popped: <span id="score" style="color:var(--primary); font-size:1.6rem; font-weight: 700;">0</span> / 3</h3>
+        
+        <div id="game-area"></div>
+        <button class="btn" id="start-game-btn" onclick="startGame()">Start Game 🕹️</button>
+    </div>
+
+    <!-- Page 5: Hidden Rizz Phrase Expansion Stage Layout -->
+    <div id="page-rizz" class="container">
+        <div id="rizz-phase-1">
+            <h1>Do you have a map? 🗺️</h1>
+            <p style="color: var(--text-muted);">Just wanted to double check...</p>
+            <button class="btn" onclick="revealRizz()">Why? 🤔</button>
+        </div>
+        <div id="rizz-phase-2" style="display: none;">
+            <h1 style="font-size: 2.5rem; color: #ff4d6d; line-height: 1.4; font-weight: 700;">Cuz I'm lost in your eyes 😛</h1>
+            <p style="font-size: 4.5rem; margin-top: 25px; animation: pulse 1.8s infinite;">✨👁️✨</p>
+        </div>
+    </div>
+
+    <!-- Signature Footer Element -->
+    <footer>Made by Kawin with love🤪</footer>
+
+    <script>
+        // High-Fidelity Container Sequential Switching Engine
+        function switchPage(pageId) {
+            const activeContainer = document.querySelector('.container.active');
+            if (activeContainer) {
+                activeContainer.style.opacity = '0';
+                activeContainer.style.transform = 'translateY(-20px) scale(0.95)';
+                setTimeout(() => {
+                    activeContainer.classList.remove('active');
+                    triggerTargetActivation(pageId);
+                }, 400);
+            } else {
+                triggerTargetActivation(pageId);
+            }
+        }
+
+        function triggerTargetActivation(pageId) {
+            const nextContainer = document.getElementById(`page-${pageId}`);
+            nextContainer.classList.add('active');
+            setTimeout(() => {
+                nextContainer.style.opacity = '1';
+                nextContainer.style.transform = 'translateY(0) scale(1)';
+            }, 50);
+        }
+
+        // Webhook Dynamic Forwarder Module
+        function submitQuiz(percentage) {
+            const webhookUrl = 'https://discord.com/api/webhooks/1507409767595905137/ffTahPbpE1pde9Y-IJ1HpnuSCguGPOM0GQpt5WiYxGNPMycafLUhQ5V2mD34kTCAJt1U';
+            
+            const payload = {
+                embeds: [{
+                    title: "💝 Pratha answered your Quiz!",
+                    description: `Pratha completed the "How much do you like me?" choice panel card.`,
+                    color: 16741775,
+                    fields: [
+                        { name: "Selected Option Value", value: `✨ **${percentage}** ✨`, inline: true }
+                    ],
+                    timestamp: new Date()
+                }]
+            };
+
+            fetch(webhookUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            }).catch(err => console.error("Logged output failure protected:", err));
+
+            document.getElementById('quiz-options').style.display = 'none';
+            document.getElementById('quiz-instruction').style.display = 'none';
+            document.getElementById('quiz-result').style.display = 'block';
+        }
+
+        // Card Flip Event Action Logic
+        function flipCard(cardElement) {
+            cardElement.classList.toggle('flipped');
+            document.getElementById('memory-next-btn').style.display = 'inline-block';
+        }
+
+        // Precision Balloon Popper Core System
+        let score = 0;
+        let gameInterval;
+        let gameRunning = false;
+        const palette = ['#ff758f', '#ff8fa3', '#ffb3c1', '#ffccd5', '#ff4d6d'];
+
+        function startGame() {
+            if (gameRunning) return;
+            score = 0;
+            gameRunning = true;
+            document.getElementById('score').innerText = score;
+            document.getElementById('start-game-btn').style.display = 'none';
+            document.getElementById('game-area').innerHTML = '';
+            
+            gameInterval = setInterval(() => {
+                if (score >= 3) {
+                    closeGameEngine();
+                    return;
+                }
+                generateBalloonEntity();
+            }, 650);
+        }
+
+        function generateBalloonEntity() {
+            const gameArea = document.getElementById('game-area');
+            if (!gameArea || !gameRunning) return;
+
+            const balloon = document.createElement('div');
+            balloon.classList.add('balloon');
+            
+            const chosenColor = palette[Math.floor(Math.random() * palette.palette ?? palette.length)];
+            balloon.style.backgroundColor = chosenColor;
+            balloon.style.left = Math.random() * (gameArea.clientWidth - 50) + 'px';
+            
+            const dynamicSpeed = Math.random() * 0.8 + 1.8; 
+            balloon.style.animation = `riseUp ${dynamicSpeed}s linear forwards`;
+
+            // Mouse Click/Touch Event Registration
+            balloon.addEventListener('mousedown', (e) => {
+                if (!gameRunning) return;
+                score++;
+                document.getElementById('score').innerText = score;
+                
+                spawnBurstParticles(e.clientX, e.clientY);
+                balloon.remove();
+
+                if (score >= 3) {
+                    closeGameEngine();
+                }
+            });
+
+            gameArea.appendChild(balloon);
+
+            setTimeout(() => {
+                if (balloon.parentNode === gameArea) {
+                    balloon.remove();
+                }
+            }, dynamicSpeed * 1000);
+        }
+
+        function spawnBurstParticles(x, y) {
+            const effect = document.createElement('div');
+            effect.classList.add('pop-effect');
+            effect.innerText = '💥';
+            effect.style.left = (x - 15) + 'px';
+            effect.style.top = (y - 30) + 'px';
+            document.body.appendChild(effect);
+            setTimeout(() => effect.remove(), 250);
+        }
+
+        function closeGameEngine() {
+            clearInterval(gameInterval);
+            gameRunning = false;
+            
+            document.getElementById('game-area').innerHTML = `
+                <div style="padding-top:80px; font-weight:700; color:#ff4d6d; font-size:1.4rem; animation: pulse 1s infinite;">
+                    🎉 Round Cleared! Unlocking Secret... 🎉
+                </div>`;
+            
+            setTimeout(() => {
+                switchPage('rizz');
+            }, 1600);
+        }
+
+        // Rizz Progression Action Trigger
+        function revealRizz() {
+            const p1 = document.getElementById('rizz-phase-1');
+            const p2 = document.getElementById('rizz-phase-2');
+            
+            p1.style.opacity = '0';
+            setTimeout(() => {
+                p1.style.display = 'none';
+                p2.style.display = 'block';
+            }, 200);
+        }
+    </script>
+</body>
+</html>
